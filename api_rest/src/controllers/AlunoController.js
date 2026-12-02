@@ -1,8 +1,28 @@
 import Aluno from "../models/Aluno";
+import Foto from "../models/Foto";
 
 class AlunoController {
   async index(req, res) {
-    const alunos = await Aluno.findAll();
+    const alunos = await Aluno.findAll({
+      attributes: [
+        "id",
+        "nome",
+        "sobrenome",
+        "email",
+        "idade",
+        "peso",
+        "altura",
+      ],
+      order: [
+        ["id", "DESC"],
+        [Foto, "id", "DESC"],
+      ], //Exibe em ordem decrescente
+      include: {
+        //Adiciona as fotos que o aluno possui
+        model: Foto,
+        attributes: ["filename"],
+      },
+    });
     res.status(200).json({ alunos });
   }
 
@@ -37,7 +57,27 @@ class AlunoController {
     try {
       const { id } = req.params;
       if (!id) res.status(400).json({ erros: ["Faltando ID"] });
-      const aluno = await Aluno.findOne({ where: { id } });
+      const aluno = await Aluno.findOne({
+        where: { id },
+        attributes: [
+          "id",
+          "nome",
+          "sobrenome",
+          "email",
+          "idade",
+          "peso",
+          "altura",
+        ],
+        order: [
+          ["id", "DESC"],
+          [Foto, "id", "DESC"],
+        ],
+        include: {
+          //Adiciona as fotos que o aluno possui
+          model: Foto,
+          attributes: ["filename"],
+        },
+      });
       if (!aluno) res.status(400).json({ erros: "Aluno não existe" });
 
       res.status(200).json({ aluno });
