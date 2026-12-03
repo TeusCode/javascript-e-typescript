@@ -1,5 +1,4 @@
 //ESTRUTURA FISICA QUE EXISTE DENTRO DO BANCO DE DADOS.
-
 import Sequelize, { Model } from "sequelize";
 
 export default class Aluno extends Model {

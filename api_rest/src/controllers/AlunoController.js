@@ -20,7 +20,7 @@ class AlunoController {
       include: {
         //Adiciona as fotos que o aluno possui
         model: Foto,
-        attributes: ["filename"],
+        attributes: ["filename", "url"],
       },
     });
     res.status(200).json({ alunos });
@@ -75,7 +75,7 @@ class AlunoController {
         include: {
           //Adiciona as fotos que o aluno possui
           model: Foto,
-          attributes: ["filename"],
+          attributes: ["filename", "url"],
         },
       });
       if (!aluno) res.status(400).json({ erros: "Aluno não existe" });

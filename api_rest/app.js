@@ -1,5 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
+import { resolve } from "path";
 
 import "./src/database";
 
@@ -19,6 +20,7 @@ class App {
   middlewares() {
     this.app.use(express.urlencoded({ extended: true })); //Habilita o express, para interpretar dados no corpo da requisição e coloque esses valores em req.body
     this.app.use(express.json()); //Habilita a leitura de json, e converte para objeto em req.body
+    this.app.use(express.static(resolve(__dirname, "uploads"))); //Habilita a pasta de arquivos staticos
   }
   routes() {
     this.app.use("/", homeRoutes);

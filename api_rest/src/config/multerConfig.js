@@ -19,7 +19,7 @@ export default {
   },
   storage: multer.diskStorage({
     destination: (req, file, cb) => {
-      cb(null, resolve(__dirname, "..", "..", "uploads")); //Seta local para armazenar as fotos
+      cb(null, resolve(__dirname, "..", "..", "uploads", "images")); //Seta local para armazenar as fotos
     },
     filename: (req, file, cb) => {
       cb(null, `${Date.now()}_${aleatorio()}${extname(file.originalname)}`); //Seta configuração de nome para as fotos
